@@ -35,9 +35,9 @@ enum CopperSheet: Identifiable {
 
 @MainActor @Observable
 final class CopperCoordinator {
-    enum Phase { case splash, introduction, bench }
+    enum Phase { case introduction, bench }
 
-    var phase: Phase = .splash
+    var phase: Phase = .introduction
     var tab: CopperTab = .build
     var sheet: CopperSheet?
 

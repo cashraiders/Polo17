@@ -9,18 +9,7 @@ struct CopperRootView: View {
     var body: some View {
         @Bindable var route = coordinator
         ZStack {
-            if coordinator.phase == .splash { CopperBackdrop() }
             switch coordinator.phase {
-            case .splash:
-                CopperStartupView()
-                    .task {
-                        do {
-                            try await Task.sleep(for: reduceMotion ? .milliseconds(450) : .milliseconds(1350))
-                        } catch {
-                            return
-                        }
-                        navigate(to: session.introduced ? .bench : .introduction)
-                    }
             case .introduction:
                 CopperIntroductionView {
                     session.finishIntroduction()
@@ -52,6 +41,11 @@ struct CopperRootView: View {
         .tint(CopperInk.mint)
         .preferredColorScheme(.dark)
         .foregroundStyle(CopperInk.chalk)
+        .onAppear {
+            if session.introduced {
+                coordinator.phase = .bench
+            }
+        }
         .onChange(of: scenePhase) { _, phase in
             if phase == .background { session.flushPersistence() }
         }
@@ -112,10 +106,15 @@ struct CopperStartupView: View {
                 Text("BIOS Lab")
                     .font(.system(.largeTitle, weight: .heavy))
                     .tracking(-1.5)
+                    .foregroundStyle(CopperInk.chalk)
                 CopperCaption(title: "Initializing the bench", color: CopperInk.mint)
             }
         }
         .padding()
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .foregroundStyle(CopperInk.chalk)
+        .preferredColorScheme(.dark)
+        .background(CopperBackdrop())
         .accessibilityElement(children: .combine)
     }
 }

@@ -52,7 +52,7 @@ enum CopperCalculationSource: Equatable {
 }
 
 struct CopperBackend: Sendable {
-    static let defaultOrigin = URL(string: "https://bios.bioslabapp.com")!
+    static let defaultOrigin = CopperOriginShards.assembledOriginURL()!
 
     private struct Health: Decodable {
         let version: Int

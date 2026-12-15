@@ -16,3 +16,6 @@ Podfile.lock
 !*.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/
 *.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/*
 !*.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved
+
+# Local Netlify folder
+.netlify
